@@ -75,7 +75,9 @@ const getRouteContent = (currentPath: string): RouteContent => {
         h1: post.title,
         h2s: post.sections ? post.sections.map((s) => s.heading) : [],
         canonical: `https://vocalremover.group${currentPath}`,
-        keywords: ['audio AI', 'vocal separation', 'music technology', 'Demucs'],
+        keywords: post.keywords && post.keywords.length > 0
+          ? post.keywords
+          : ['AI vocal remover', 'stem separation', 'Demucs v4', 'vocal isolation', 'karaoke backing tracks'],
         isToolImplemented: false,
         toolType: 'blog',
         leadParagraph: post.excerpt,

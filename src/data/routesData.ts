@@ -17,6 +17,7 @@ export interface BlogPost {
   dateModified: string;
   author: string;
   readTime: string;
+  keywords?: string[];
   content: string[];
   sections: BlogPostSection[];
 }
@@ -52,8 +53,8 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
   '/': {
     slug: '',
     path: '/',
-    title: 'AI Vocal Remover – Remove Vocals from Songs & Videos',
-    metaDescription: 'Free online AI vocal remover. Separate MP3 and WAV tracks into high-fidelity isolated vocals and backing tracks with private browser and cloud processing.',
+    title: 'AI Vocal Remover – Free Online Vocal & Stem Splitter',
+    metaDescription: 'Free AI vocal remover and stem splitter online. Remove vocals from songs, separate voice from music into karaoke tracks or acapella vocals—no signup.',
     h1: 'AI Vocal Remover – Remove Vocals from Any Song or Video',
     h2s: [
       'Remove Vocals from Songs Online',
@@ -70,23 +71,27 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
     canonical: `${BASE_URL}/`,
     keywords: [
       'AI vocal remover',
-      'vocal remover online',
+      'vocal remover online free',
+      'vocal remover and isolation',
       'remove vocals from song',
-      'remove vocals from video',
-      'AI stem separation',
-      'separate vocals and instrumentals',
-      'free vocal remover',
-      'browser audio separation'
+      'separate voice from music',
+      'AI stem splitter',
+      'background music remover',
+      'karaoke maker',
+      'acapella extractor',
+      'MP3 to instrumental',
+      'voice separator online',
+      'remove vocals from video'
     ],
     isToolImplemented: true,
     toolType: 'vocal-remover',
-    leadParagraph: 'Remove vocals from songs and videos online with AI. Separate vocals and instrumentals, create karaoke tracks, and download your audio for free.',
+    leadParagraph: 'Free AI vocal remover and stem splitter online with no signup. Separate voice from music, remove vocals from any song for karaoke backing tracks, or extract clean acapella vocals.',
     bodySections: [
       {
         heading: 'Remove Vocals from Songs Online with True Client-Side AI',
         content: [
-          'VocalRemover.group is an open-source, privacy-focused audio source separation platform engineered for musicians, sound designers, producers, and karaoke fans. Unlike traditional web services that upload your copyrighted audio to cloud servers and queue you behind paid subscription paywalls, our engine executes deep neural network inference directly on your device.',
-          'By harnessing WebGPU hardware acceleration and multi-threaded WebAssembly (WASM), our system processes complex Short-Time Fourier Transforms (STFT) and multi-layer convolutional transformers on your local GPU or CPU. In browser mode, your audio stays on your device.'
+          'VocalRemover.group is an open-source, privacy-focused AI vocal remover and stem splitter engineered for musicians, sound designers, producers, DJs, and karaoke fans. Unlike web services that upload your copyrighted audio to remote servers and queue you behind paid subscription paywalls, our vocal isolation engine runs deep neural network inference directly on your device.',
+          'By harnessing WebGPU hardware acceleration and multi-threaded WebAssembly (WASM), our browser-based music separator splits MP3 and WAV tracks into clean vocals and instrumental stems locally—so your songs stay private on your device.'
         ]
       },
       {
@@ -165,6 +170,10 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
         answer: 'On your very first use, the browser downloads the open-source neural network weights (~172MB) into local browser cache. Once cached, subsequent songs process without re-downloading the model weights.'
       },
       {
+        question: 'Can I use this tool as a background music remover or MP3 to instrumental converter?',
+        answer: 'Yes. Because the AI splits any song into separate vocal and instrumental stems, you can mute the accompaniment to isolate clean voiceovers/acapellas (removing background music) or mute the vocals to turn any MP3 or WAV into a karaoke instrumental track.'
+      },
+      {
         question: 'What is the difference between AI separation and center-channel cancellation?',
         answer: 'Old-school karaoke filters simply inverted one stereo channel to subtract center audio, which ruined the bass, snare, and stereo image. Our system uses a multi-layer deep neural network (HTDemucs) that separates individual acoustic sources based on learned spectral patterns.'
       }
@@ -174,8 +183,8 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
   '/vocal-remover/': {
     slug: 'vocal-remover',
     path: '/vocal-remover/',
-    title: 'Vocal Extractor – Extract Voice Tracks & Acapella Stems',
-    metaDescription: 'Free online vocal extractor. Extract clean voice tracks and isolated vocal stems from any audio directly in your browser with deep learning and zero uploads.',
+    title: 'Vocal Extractor – Isolate Voice & Remove Background Music',
+    metaDescription: 'Free online vocal extractor and voice separator. Isolate clean vocals from songs, strip background music from audio, and export studio acapellas—no signup.',
     h1: 'Vocal Extractor – Isolate Voice Tracks & Stems Online',
     h2s: [
       'High-Precision Vocal Extraction with Deep Neural Networks',
@@ -187,10 +196,13 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
     canonical: `${BASE_URL}/vocal-remover/`,
     keywords: [
       'vocal extractor',
+      'vocal isolator',
+      'separate voice from music',
+      'background music remover',
       'extract voice tracks',
       'vocal stem extractor',
       'extract vocals from audio',
-      'voice extractor online',
+      'voice separator online',
       'acapella vocal extraction',
       'isolate voice tracks'
     ],
@@ -244,8 +256,8 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
   '/instrumental-maker/': {
     slug: 'instrumental-maker',
     path: '/instrumental-maker/',
-    title: 'Instrumental Maker – Remove Vocals Keep Full Instruments',
-    metaDescription: 'Generate studio-grade instrumental backing tracks with AI. Remove singing while preserving punchy drums, deep bass, and guitars. Free 16-bit WAV downloads.',
+    title: 'Instrumental Maker – MP3 to Instrumental & Backing Tracks',
+    metaDescription: 'Turn any MP3 or WAV song into a clean instrumental track online for free. AI vocal remover strips singing while preserving drums, bass, and stereo mix.',
     h1: 'Instrumental Maker – Make Clean Backing Tracks Online',
     h2s: [
       'Extract Studio-Quality Instrumental Tracks',
@@ -256,10 +268,13 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
     canonical: `${BASE_URL}/instrumental-maker/`,
     keywords: [
       'instrumental maker',
+      'MP3 to instrumental',
+      'song to instrumental converter',
       'backing track maker',
-      'make instrumental',
+      'music splitter online',
       'remove vocals keep music',
-      'free instrumental maker',
+      'remove singing from MP3',
+      'free instrumental generator',
       'karaoke backing track'
     ],
     isToolImplemented: true,
@@ -304,8 +319,8 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
   '/acapella-extractor/': {
     slug: 'acapella-extractor',
     path: '/acapella-extractor/',
-    title: 'Acapella Extractor – Isolate Clean Vocals for DJ Remixes',
-    metaDescription: 'Extract isolated acapellas from commercial recordings using AI. Perfect for DJs, remixers, and mashup producers seeking clean vocal hooks without bleed.',
+    title: 'Acapella Extractor – Extract Clean Vocals & Stems Free',
+    metaDescription: 'Free AI acapella extractor online. Isolate clean vocals from songs for DJ remixes, mashups, and music production with lossless WAV export and no signup.',
     h1: 'Acapella Extractor – Extract Clean Vocals for DJ Remixes',
     h2s: [
       'Extract Studio Acapellas for DJ Remixes and Mashups',
@@ -316,11 +331,12 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
     canonical: `${BASE_URL}/acapella-extractor/`,
     keywords: [
       'acapella extractor',
-      'extract acapella',
-      'acapella maker',
+      'extract vocals from song',
+      'acapella maker online free',
       'isolate vocals for remix',
+      'vocal stem separator',
       'DJ acapella extractor',
-      'free acapella maker online'
+      'clean acapella maker'
     ],
     isToolImplemented: true,
     toolType: 'acapella-extractor',
@@ -363,8 +379,8 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
   '/karaoke-maker/': {
     slug: 'karaoke-maker',
     path: '/karaoke-maker/',
-    title: 'Karaoke Maker – Create Instrumental Sing-Along Backing Tracks',
-    metaDescription: 'Turn any song into a karaoke backing track with AI. Strip out lead vocals while retaining authentic instruments, stereo reverb, and dynamic mix quality.',
+    title: 'Karaoke Maker – Free Online Karaoke Track Generator',
+    metaDescription: 'Make karaoke backing tracks from any song online for free. Remove lead vocals while keeping original drums, bass, and melodies—ideal for live practice.',
     h1: 'AI Karaoke Maker – Turn Any Song into a Karaoke Track',
     h2s: [
       'Sing Along with Custom Karaoke Tracks',
@@ -375,10 +391,12 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
     canonical: `${BASE_URL}/karaoke-maker/`,
     keywords: [
       'karaoke maker',
-      'make karaoke track',
-      'create karaoke version',
+      'karaoke track generator',
+      'song to karaoke converter',
+      'make karaoke from MP3',
       'remove vocals for karaoke',
       'free karaoke maker online',
+      'remove lyrics from song',
       'sing along backing tracks'
     ],
     isToolImplemented: true,
@@ -423,8 +441,8 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
   '/video-vocal-remover/': {
     slug: 'video-vocal-remover',
     path: '/video-vocal-remover/',
-    title: 'Video Vocal Remover – Roadmap & Research in Progress',
-    metaDescription: 'Browser-based video audio demuxing and speech isolation is currently in development. Learn about our technical roadmap and upcoming video codec support.',
+    title: 'Video Vocal Remover – Remove Vocals & Music from Video',
+    metaDescription: 'Browser-based video vocal remover roadmap for MP4, WebM, and MOV audio demuxing. Extract audio as MP3 or WAV for free local stem separation today.',
     h1: 'AI Video Vocal Remover – Extract Dialogue & Music from Video',
     h2s: [
       'Direct In-Browser Video Vocal & Dialogue Extraction',
@@ -437,16 +455,19 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
     keywords: [
       'video vocal remover',
       'remove vocals from video',
-      'extract audio from video',
-      'video background music remover',
-      'remove music from speech video',
+      'remove background music from video',
+      'TikTok vocal remover',
+      'Reels audio splitter',
+      'extract voice from video',
       'isolate dialogue video',
       'MP4 vocal remover'
     ],
     isToolImplemented: false,
     statusBadge: 'In Qualification Testing',
     toolType: 'video-vocal-remover',
-    noIndex: true,
+    noIndex: false,
+    datePublished: '2026-11-21',
+    dateModified: '2026-12-20',
     leadParagraph: 'Video container audio demuxing and speech isolation is currently in active browser qualification testing across MP4, WebM, and MOV codec profiles. In the meantime, extract your video audio as MP3 or WAV for 100% reliable local separation.',
     bodySections: [
       {
@@ -498,8 +519,8 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
   '/noise-remover/': {
     slug: 'noise-remover',
     path: '/noise-remover/',
-    title: 'Audio Noise Remover – Speech Enhancement & Denoising R&D',
-    metaDescription: 'Speech enhancement and background noise suppression models are currently in research and development. Explore our audio cleaning benchmarks and roadmap.',
+    title: 'AI Audio Noise Remover – Background Hiss & Denoising',
+    metaDescription: 'Speech enhancement and background noise removal roadmap in WebAssembly. Clean vocal tracks, suppress hum or hiss, and separate music from speech free today.',
     h1: 'AI Audio Noise Remover – Speech Enhancement & Cleaning Guide',
     h2s: [
       'Feature Status: Speech Denoising Engine in Development',
@@ -511,15 +532,18 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
     canonical: `${BASE_URL}/noise-remover/`,
     keywords: [
       'audio noise remover',
-      'remove background noise',
-      'speech denoiser',
-      'remove hiss from audio',
-      'clean vocal recording'
+      'remove background noise from audio',
+      'AI speech denoiser',
+      'remove background music from speech',
+      'remove hiss and hum from audio',
+      'clean vocal recording online'
     ],
     isToolImplemented: false,
     statusBadge: 'In Research & Development',
     toolType: 'noise-remover',
-    noIndex: true,
+    noIndex: false,
+    datePublished: '2026-11-21',
+    dateModified: '2026-12-20',
     leadParagraph: 'Dedicated speech enhancement and background hiss reduction models are currently being evaluated for browser WebAssembly deployment. Explore our progress and learn how vocal separation can help clean vocal tracks today.',
     bodySections: [
       {
@@ -559,8 +583,8 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
   '/how-to-remove-vocals/': {
     slug: 'how-to-remove-vocals',
     path: '/how-to-remove-vocals/',
-    title: 'How to Remove Vocals from a Song: Complete AI Guide',
-    metaDescription: 'Learn how to remove vocals from any song using browser-based AI. Step-by-step tutorial on stem separation, optimal bitrates, and avoiding audio bleed.',
+    title: 'How to Remove Vocals from a Song Free Online (AI Guide)',
+    metaDescription: 'Learn how to remove vocals from a song online free without Audacity. Step-by-step AI stem splitter guide for karaoke backing tracks and acapellas.',
     h1: 'How to Remove Vocals from Any Song: The Complete AI Guide',
     h2s: [
       'Step 1: Select High-Quality Source Audio',
@@ -574,11 +598,12 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
     ],
     canonical: `${BASE_URL}/how-to-remove-vocals/`,
     keywords: [
-      'how to remove vocals',
-      'how to isolate vocals',
-      'tutorial vocal remover',
-      'guide separate vocals music',
-      'remove singing from track step by step'
+      'how to remove vocals from a song',
+      'how to remove vocals free online',
+      'how to isolate vocals from music',
+      'remove vocals without audacity',
+      'AI stem splitter tutorial',
+      'separate vocals and instrumentals guide'
     ],
     isToolImplemented: false,
     toolType: 'guide',
@@ -646,8 +671,8 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
   '/blog/': {
     slug: 'blog',
     path: '/blog/',
-    title: 'Audio AI Blog – Stem Separation & Web Audio Engineering',
-    metaDescription: 'Technical guides, benchmarks, and tutorials on AI source separation, Demucs v4 ONNX models, WebGPU browser inference, and modern music production.',
+    title: 'AI Vocal Remover & Stem Splitter Engineering Blog',
+    metaDescription: 'Technical guides on AI vocal remover engineering, stem splitting, Demucs v4 WebGPU processing, karaoke backing tracks, and WAV vs MP3 audio workflows.',
     h1: 'Audio Technology, AI & Stem Separation Blog',
     h2s: [
       'Latest Articles & Technical Research',
@@ -656,11 +681,11 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
     ],
     canonical: `${BASE_URL}/blog/`,
     keywords: [
-      'audio engineering blog',
-      'AI source separation tutorial',
-      'Demucs ONNX guide',
-      'music production stems',
-      'WebGPU audio processing'
+      'AI vocal remover blog',
+      'stem splitter engineering',
+      'Demucs v4 WebGPU guide',
+      'AI audio source separation',
+      'karaoke backing track production'
     ],
     isToolImplemented: false,
     toolType: 'blog',
@@ -936,6 +961,7 @@ export const BLOG_POSTS: BlogPost[] = [
     dateModified: '2026-11-23',
     author: 'Audio Engineering Team',
     readTime: '6 min read',
+    keywords: ['HTDemucs v4', 'Demucs browser vocal remover', 'WebGPU AI stem splitter', 'ONNX Runtime Web audio', 'client-side vocal isolation'],
     sections: [
       {
         heading: 'The Evolution of Deep Learning Audio Source Separation',
@@ -1033,6 +1059,7 @@ export const BLOG_POSTS: BlogPost[] = [
     dateModified: '2026-11-23',
     author: 'Audio Engineering Team',
     readTime: '5 min read',
+    keywords: ['AI vocal remover vs phase cancellation', 'remove vocals without losing bass', 'separate voice from music', 'OOPS stereo vocal removal'],
     sections: [
       {
         heading: 'The Legacy of Analog Vocal Removal: Out of Phase Stereo (OOPS)',
@@ -1132,6 +1159,7 @@ export const BLOG_POSTS: BlogPost[] = [
     dateModified: '2026-11-23',
     author: 'Vocal Production Specialist',
     readTime: '5 min read',
+    keywords: ['make karaoke backing tracks online', 'karaoke track generator', 'remove vocals from song for singing', 'AI karaoke maker'],
     sections: [
       {
         heading: 'The Evolution of Karaoke and Backing Track Production',
@@ -1229,6 +1257,7 @@ export const BLOG_POSTS: BlogPost[] = [
     dateModified: '2026-11-23',
     author: 'Audio Engineering Team',
     readTime: '6 min read',
+    keywords: ['MP3 to instrumental converter', 'MP3 vs WAV vocal remover', 'best audio quality for AI stem splitter', 'remove singing from MP3'],
     sections: [
       {
         heading: 'The Fundamental Physics: Linear PCM vs. Lossy Perceptual Coding',
@@ -1336,6 +1365,7 @@ export const BLOG_POSTS: BlogPost[] = [
     dateModified: '2026-11-23',
     author: 'Audio Engineering Team',
     readTime: '6 min read',
+    keywords: ['fix vocal bleed AI stem splitter', 'clean acapella extraction', 'remove background music without artifacts', 'vocal separation bleed'],
     sections: [
       {
         heading: 'The Myth of 100% Mathematical Source Separation',
