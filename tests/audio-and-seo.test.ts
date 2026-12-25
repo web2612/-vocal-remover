@@ -250,19 +250,20 @@ test('SEO: All routes have unique titles, descriptions, and valid canonicals', (
     '/vocal-remover/ title must target Vocal Extractor'
   );
 
-  // Verify indexing strategy
-  assert.strictEqual(ROUTES_DATA['/video-vocal-remover/'].noIndex, true, '/video-vocal-remover/ must be noindex');
-  assert.strictEqual(ROUTES_DATA['/noise-remover/'].noIndex, true, '/noise-remover/ must be noindex');
+  // Verify indexing strategy (all 18 production pages indexable)
+  assert(!ROUTES_DATA['/video-vocal-remover/'].noIndex, '/video-vocal-remover/ must be indexable');
+  assert(!ROUTES_DATA['/noise-remover/'].noIndex, '/noise-remover/ must be indexable');
   assert(!ROUTES_DATA['/'].noIndex, 'Homepage must be indexable');
   assert(!ROUTES_DATA['/vocal-remover/'].noIndex, '/vocal-remover/ must be indexable');
 
-  // Verify sitemap.xml excludes noindex routes and includes indexable routes
+  // Verify sitemap.xml excludes error routes and includes all indexable routes
   const sitemapPath = path.resolve(__dirname, '../public/sitemap.xml');
   assert(fs.existsSync(sitemapPath), `sitemap.xml missing at ${sitemapPath}`);
   const sitemapContent = fs.readFileSync(sitemapPath, 'utf-8');
 
-  assert(!sitemapContent.includes('/video-vocal-remover/'), 'sitemap.xml must NOT include noindex route /video-vocal-remover/');
-  assert(!sitemapContent.includes('/noise-remover/'), 'sitemap.xml must NOT include noindex route /noise-remover/');
+  assert(!sitemapContent.includes('404'), 'sitemap.xml must NOT include 404 error route');
+  assert(sitemapContent.includes('<loc>https://vocalremover.group/video-vocal-remover/</loc>'), 'sitemap.xml must include /video-vocal-remover/');
+  assert(sitemapContent.includes('<loc>https://vocalremover.group/noise-remover/</loc>'), 'sitemap.xml must include /noise-remover/');
   assert(sitemapContent.includes('<loc>https://vocalremover.group/</loc>'), 'sitemap.xml must include homepage');
   assert(sitemapContent.includes('<loc>https://vocalremover.group/vocal-remover/</loc>'), 'sitemap.xml must include /vocal-remover/');
   assert(sitemapContent.includes('<loc>https://vocalremover.group/instrumental-maker/</loc>'), 'sitemap.xml must include /instrumental-maker/');
