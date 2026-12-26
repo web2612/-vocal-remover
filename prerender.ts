@@ -372,7 +372,7 @@ function generatePrerenderedHTML() {
   // Also write 404.html with noindex directive, accurate social metadata, and modern design
   const notFoundTitle = 'Page Not Found (404) | VocalRemover.group';
   const notFoundDesc = 'The requested page could not be found on VocalRemover.group. Return to the homepage to use our free AI vocal remover.';
-  const notFoundCanonical = 'https://vocalremover.group/404.html';
+  const notFoundCanonical = 'https://vocalremover.group/404';
 
   let notFoundHtml = baseHtml
     .replace(/<title>.*?<\/title>/s, `<title>${esc(notFoundTitle)}</title>`)
