@@ -1,0 +1,2 @@
+# Cloudflare Workers Static Assets only supports relative source paths in _redirects.
+# Configure www -> apex 301 redirect in Cloudflare Dashboard -> Rules -> Redirect Rules.
