@@ -467,7 +467,7 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
     toolType: 'video-vocal-remover',
     noIndex: false,
     datePublished: '2026-11-21',
-    dateModified: '2026-11-26',
+    dateModified: '2026-12-20',
     leadParagraph: 'Video container audio demuxing and speech isolation is currently in active browser qualification testing across MP4, WebM, and MOV codec profiles. In the meantime, extract your video audio as MP3 or WAV for 100% reliable local separation.',
     bodySections: [
       {
@@ -543,7 +543,7 @@ export const ROUTES_DATA: Record<string, RouteContent> = {
     toolType: 'noise-remover',
     noIndex: false,
     datePublished: '2026-11-21',
-    dateModified: '2026-11-26',
+    dateModified: '2026-12-20',
     leadParagraph: 'Dedicated speech enhancement and background hiss reduction models are currently being evaluated for browser WebAssembly deployment. Explore our progress and learn how vocal separation can help clean vocal tracks today.',
     bodySections: [
       {
